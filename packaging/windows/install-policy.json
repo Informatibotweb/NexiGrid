@@ -1,0 +1,150 @@
+{
+  "id": "nexigrid",
+  "name": "NexiGrid",
+  "upgradeCode": "5511327B-F305-41BE-92D0-EB84944E7C4D",
+  "sources": [
+    "nexigrid.wxs"
+  ],
+  "icon": "assets/app-icon/nexigrid.ico",
+  "localization": [],
+  "extensions": [],
+  "payloads": [
+    "nexigrid-cli.exe",
+    "nexigrid.exe"
+  ],
+  "registry": [
+    [
+      "-1",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\nexigrid.exe",
+      "",
+      "[#GridcraftExe]"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\NexiGrid.Workbook",
+      "",
+      "NexiGrid Workbook"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\NexiGrid.Workbook\\DefaultIcon",
+      "",
+      "\"[#GridcraftExe]\",0"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\NexiGrid.Workbook\\shell\\open\\command",
+      "",
+      "\"[#GridcraftExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\NexiGrid.TextData",
+      "",
+      "NexiGrid Text Data"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\NexiGrid.TextData\\DefaultIcon",
+      "",
+      "\"[#GridcraftExe]\",0"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\NexiGrid.TextData\\shell\\open\\command",
+      "",
+      "\"[#GridcraftExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.xlsx\\OpenWithProgids",
+      "NexiGrid.Workbook",
+      "NexiGrid.Workbook"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.xlsm\\OpenWithProgids",
+      "NexiGrid.Workbook",
+      "NexiGrid.Workbook"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.xlsb\\OpenWithProgids",
+      "NexiGrid.Workbook",
+      "NexiGrid.Workbook"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.ods\\OpenWithProgids",
+      "NexiGrid.Workbook",
+      "NexiGrid.Workbook"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.csv\\OpenWithProgids",
+      "NexiGrid.TextData",
+      "NexiGrid.TextData"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.tsv\\OpenWithProgids",
+      "NexiGrid.TextData",
+      "NexiGrid.TextData"
+    ],
+    [
+      "-1",
+      "Software\\NexiGrid\\Capabilities",
+      "ApplicationName",
+      "NexiGrid"
+    ],
+    [
+      "-1",
+      "Software\\NexiGrid\\Capabilities",
+      "ApplicationDescription",
+      "Open-source spreadsheet for .xlsx, CSV and TSV files"
+    ],
+    [
+      "-1",
+      "Software\\NexiGrid\\Capabilities\\FileAssociations",
+      ".xlsx",
+      "NexiGrid.Workbook"
+    ],
+    [
+      "-1",
+      "Software\\NexiGrid\\Capabilities\\FileAssociations",
+      ".xlsm",
+      "NexiGrid.Workbook"
+    ],
+    [
+      "-1",
+      "Software\\NexiGrid\\Capabilities\\FileAssociations",
+      ".csv",
+      "NexiGrid.TextData"
+    ],
+    [
+      "-1",
+      "Software\\NexiGrid\\Capabilities\\FileAssociations",
+      ".tsv",
+      "NexiGrid.TextData"
+    ],
+    [
+      "-1",
+      "Software\\RegisteredApplications",
+      "NexiGrid",
+      "Software\\NexiGrid\\Capabilities"
+    ],
+    [
+      "-1",
+      "Software\\NexiGrid\\Installer",
+      "DesktopShortcut",
+      "[DESKTOPSHORTCUT]"
+    ],
+    [
+      "-1",
+      "Software\\NexiGrid\\Installer",
+      "DesktopShortcutComponent",
+      "#1"
+    ]
+  ],
+  "mode": "dualScope"
+}
