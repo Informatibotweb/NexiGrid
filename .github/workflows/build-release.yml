@@ -35,12 +35,48 @@ jobs:
           rm -f stage/NexiGrid/*.d
           cp LICENSE-MIT LICENSE-APACHE NOTICE assets/app-icon/nexigrid-1024.png stage/NexiGrid/
           cd stage && if [ "$RUNNER_OS" = "Linux" ]; then tar -czf ../NexiGrid-${{ matrix.label }}.tar.gz NexiGrid; else 7z a ../NexiGrid-${{ matrix.label }}.zip NexiGrid >/dev/null || zip -r ../NexiGrid-${{ matrix.label }}.zip NexiGrid; fi
+      - name: Package .deb (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          VER="${GITHUB_REF_NAME#v}"
+          case "$VER" in [0-9]*) ;; *) VER=1.0.0 ;; esac
+          ROOT=debroot
+          rm -rf "$ROOT"
+          install -Dm755 target/release/nexigrid "$ROOT/usr/bin/nexigrid"
+          install -Dm755 target/release/nexigrid-cli "$ROOT/usr/bin/nexigrid-cli"
+          install -Dm644 packaging/linux/app.nexiquar.nexigrid.desktop "$ROOT/usr/share/applications/app.nexiquar.nexigrid.desktop"
+          for s in 256 512; do install -Dm644 "assets/app-icon/hicolor/${s}x${s}/apps/app.nexiquar.nexigrid.png" "$ROOT/usr/share/icons/hicolor/${s}x${s}/apps/app.nexiquar.nexigrid.png"; done
+          install -Dm644 assets/app-icon/hicolor/scalable/apps/app.nexiquar.nexigrid.svg "$ROOT/usr/share/icons/hicolor/scalable/apps/app.nexiquar.nexigrid.svg" || true
+          install -Dm644 LICENSE-MIT "$ROOT/usr/share/doc/nexigrid/LICENSE-MIT"
+          install -Dm644 LICENSE-APACHE "$ROOT/usr/share/doc/nexigrid/LICENSE-APACHE"
+          install -Dm644 NOTICE "$ROOT/usr/share/doc/nexigrid/NOTICE"
+          mkdir -p "$ROOT/DEBIAN"
+          cat > "$ROOT/DEBIAN/control" <<EOF
+          Package: nexigrid
+          Version: $VER
+          Section: office
+          Priority: optional
+          Architecture: amd64
+          Maintainer: Nexiquar
+          Depends: libc6 (>= 2.35), libgcc-s1, libxkbcommon0, libvulkan1 | libegl1
+          Recommends: libwayland-client0, libx11-6, libx11-xcb1, libxkbcommon-x11-0, libxcursor1, libxi6, libxrandr2, mesa-vulkan-drivers, xdg-desktop-portal
+          Homepage: https://github.com/Informatibotweb/NexiGrid
+          Description: NexiGrid by Nexiquar - native spreadsheet
+           Open-source native spreadsheet: opens and saves .xlsx workbooks and
+           CSV/TSV files, hundreds of worksheet functions, formatting, sorting,
+           filtering and charts. Includes nexigrid-cli.
+          EOF
+          dpkg-deb --build --root-owner-group "$ROOT" "NexiGrid_${VER}_amd64.deb"
+          dpkg-deb --info "NexiGrid_${VER}_amd64.deb"
       - uses: actions/upload-artifact@v4
         with:
           name: NexiGrid-${{ matrix.label }}
           path: |
             NexiGrid-*.tar.gz
             NexiGrid-*.zip
+            NexiGrid_*.deb
           if-no-files-found: error
   web:
     runs-on: ubuntu-latest
