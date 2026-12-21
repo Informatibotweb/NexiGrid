@@ -16,3 +16,16 @@ cargo build --release -p gridcraft -p gridcraft-cli
 
 ## Licenza e attribuzione
 Fork di GridCraft (storytold/gridcraft), MIT OR Apache-2.0. Copyright/attribuzioni originali mantenuti in `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE`, `ATTRIBUTION.md`; rebranding Nexiquar. Nessun link ArtCraft/GridCraft nella UI; riferimenti upstream solo attribuzioni legali.
+
+## NexiOffice
+
+**NexiOffice** è la suite ufficio di **Nexiquar**: quattro app libere e open source.
+
+| App | A cosa serve | Download |
+|---|---|---|
+| **NexiWord** | Documenti e testi | [GitHub](https://github.com/Informatibotweb/NexiWord/releases/latest) |
+| **NexiDeck** | Presentazioni e slide | [GitHub](https://github.com/Informatibotweb/NexiDeck/releases/latest) |
+| **NexiGrid** | Fogli di calcolo | [GitHub](https://github.com/Informatibotweb/NexiGrid/releases/latest) |
+| **NexiPDF** | Leggere, organizzare e proteggere PDF | [GitHub](https://github.com/Informatibotweb/NexiPDF/releases/latest) |
+
+Documenti cloud e invio a Quar AI: [NexiOffice su NexiCloud](https://nexicloud.netlify.app/nexioffice.html).
