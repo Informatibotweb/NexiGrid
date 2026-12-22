@@ -368,6 +368,12 @@ impl SheetApp {
                 Ok(json!({"language": i18n::Language::Ja}))
             }
             "ui.quickAnalysis" => crate::quick_analysis::toggle(self, p.get("open").and_then(Json::as_bool)),
+            // Opens the "☁ Salva su NexiCloud" dialog; the person types the Nexiquar
+            // credentials there — they are never taken from command parameters.
+            "ui.nexiCloud" | "file.saveNexiCloud" => {
+                crate::nexicloud::open(self);
+                Ok(json!({"dialog": "nexiCloud"}))
+            }
             "ui.backstage" => {
                 // `{"page": "info"}` opens File › Info; `{"page": "close"}` returns to the sheet.
                 match p.get("page").and_then(Json::as_str).map(str::trim) {
@@ -563,6 +569,7 @@ impl SheetApp {
             }
             // The notice AutoSave holds back with: Save asks what the notice says.
             "saveLoss" => self.run_or_alert("file.save", json!({})),
+            "nexiCloud" => crate::nexicloud::open(self),
             // File › Options (`file.options`) and the File tab itself open the Backstage view.
             "options" => self.open_backstage(backstage::Page::Options),
             "backstage" => {

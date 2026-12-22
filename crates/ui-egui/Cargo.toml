@@ -32,6 +32,11 @@ image = { workspace = true }
 skrifa = { workspace = true }
 unicode-bidi = "=0.3.18"
 web-time = { workspace = true }
+# NexiCloud save (`src/nexicloud.rs`): the Nexiquar Drive protocol's AES-256-GCM
+# (nexqenc-v1) and SHA-256/HMAC/PBKDF2 account-key derivation, on desktop and web.
+aes-gcm = { version = "0.11", default-features = false, features = ["aes", "alloc"] }
+sha2 = { workspace = true }
+chrono = { workspace = true }
 
 # Linux only, where winit reports no system theme: the desktop portal's light/dark answer (see
 # `desktop_theme.rs`). Already in the tree, with these features, through egui's own
@@ -52,10 +57,21 @@ craft-automation = { workspace = true, features = ["agents", "ui"] }
 craft-control = { workspace = true, features = ["agents"] }
 # The desktop's preferred language for the first-run interface language.
 sys-locale = { workspace = true }
+# NexiCloud save on the desktop: HTTPS to the Telegram Bot API (same ureq/rustls stack
+# craft-update already brings in) and OS randomness for file keys and nonces.
+ureq = { version = "3.5", default-features = false, features = ["rustls-no-provider", "platform-verifier", "gzip"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+getrandom = "0.4"
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
-# Read the browser's preferred language for the first-run web interface language.
-web-sys = { version = "0.3", features = ["Window", "Navigator", "Performance"] }
+# Read the browser's preferred language for the first-run web interface language, and
+# NexiCloud save in the browser: fetch + WebCrypto randomness (`src/nexicloud.rs`).
+web-sys = { version = "0.3", features = ["Window", "Navigator", "Performance", "Crypto", "Request", "RequestInit", "Headers", "Response"] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+# `Utc::now()` for NexiCloud index timestamps in the browser.
+chrono = { workspace = true, features = ["wasmbind"] }
 
 [build-dependencies]
 serde_json = { workspace = true }

@@ -113,4 +113,5 @@ jobs:
           files: artifacts/*
           body: |
             NexiGrid by Nexiquar — Linux, Windows, macOS e web.
+            Novità: pulsante visibile ☁ Salva su NexiCloud: salva il file .xlsx cifrato nel NexiDrive con account Nexiquar. Android Mini aggiornato separatamente.
             Fork open source (MIT OR Apache-2.0); copyright e attribuzioni upstream mantenuti in NOTICE/ATTRIBUTION.

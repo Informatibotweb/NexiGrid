@@ -70,6 +70,14 @@ pub fn title_bar(app: &mut SheetApp, ui: &mut Ui) {
             {
                 app.run_or_alert("file.save", json!({}));
             }
+            // Save the workbook encrypted to NexiCloud/NexiDrive (also in File backstage).
+            let cloud = ui.add(
+                egui::Button::new(egui::RichText::new(crate::nexicloud::BUTTON_LABEL).font(theme::ui_font(12.5)).color(t.text))
+                    .min_size(vec2(0.0, ch)),
+            );
+            if cloud.on_hover_text("Salva il foglio cifrato su NexiCloud (NexiDrive)").clicked() {
+                crate::nexicloud::open(app);
+            }
             // The commands' own availability: there must be a step, and no undo group may be open on
             // the document (an action that spans several calls is still running).
             let can_undo = gridcraft_engine::cmd::can_undo(&app.session).is_ok();

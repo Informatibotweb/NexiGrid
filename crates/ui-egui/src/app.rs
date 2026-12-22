@@ -37,6 +37,7 @@ impl SheetApp {
             text_box_editor: None,
             dialog: None,
             backstage: None,
+            nexicloud: Default::default(),
             message: None,
             toast: None,
             notice: None,
@@ -177,6 +178,8 @@ impl SheetApp {
             self.session.new_workbook();
         }
         self.follow_active_window();
+        // A finished NexiCloud save reports here, in the window it was started from.
+        crate::nexicloud::poll(self, ctx);
     }
 
     /// Window title, next to the close/autosave state: `ViewportCommand::Title` is valid outside a
@@ -281,6 +284,7 @@ impl SheetApp {
             widgets::message_box(self, &ctx);
         }
         dialogs::show(self, &ctx);
+        crate::nexicloud::show(self, &ctx);
         macro_ui::forget_closed_editor(self);
         macro_ui::question_box(self, &ctx);
         if !had_message {

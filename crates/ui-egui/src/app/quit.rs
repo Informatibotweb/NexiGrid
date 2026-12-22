@@ -186,8 +186,7 @@ impl SheetApp {
                         self.close_if_saved(pending.after.quit, ctx);
                     }
                 } else {
-                    self.message =
-                        Some(("NexiGrid".into(), "Saving under another name needs a file picker, which this window doesn't have.".into()));
+                    self.message = Some(("NexiGrid".into(), "Saving under another name needs a file picker, which this window doesn't have.".into()));
                     return false;
                 }
             }

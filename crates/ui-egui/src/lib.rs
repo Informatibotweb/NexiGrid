@@ -60,6 +60,7 @@ pub mod keytips;
 pub mod macro_editor;
 pub mod macro_ui;
 mod namevolatile;
+pub mod nexicloud;
 pub mod objects;
 pub mod outline;
 pub mod panes;
@@ -277,6 +278,8 @@ pub struct SheetApp {
     pub dialog: Option<dialogs::Dialog>,
     /// The File tab's Backstage view, when open (UI-only; replaces the ribbon, grid and tabs).
     pub backstage: Option<backstage::Backstage>,
+    /// "☁ Salva su NexiCloud": the dialog and its in-flight encrypted save to NexiDrive.
+    pub nexicloud: nexicloud::State,
     pub message: Option<(String, String)>,
     pub toast: Option<(String, f64)>,
     /// Dismissible info bar under the ribbon (open-time notices).

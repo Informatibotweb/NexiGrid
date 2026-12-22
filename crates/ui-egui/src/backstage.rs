@@ -249,6 +249,9 @@ pub fn show(app: &mut SheetApp, ui: &mut Ui) {
             if nav_item(ui, Icon::Save, lang.tr("Save"), false, nav_text, nav_sel).clicked() {
                 save(app, &mut out);
             }
+            if nav_item(ui, Icon::Share, crate::nexicloud::BUTTON_LABEL, false, nav_text, nav_sel).clicked() {
+                crate::nexicloud::open(app);
+            }
             for page in [Page::SaveAs, Page::Print, Page::Export] {
                 if nav_item(ui, page.icon(), lang.tr(page.label()), bs.page == page, nav_text, nav_sel).clicked() {
                     out.page = Some(page);
@@ -347,7 +350,12 @@ fn nav_item(ui: &mut Ui, icon: Icon, label: &str, selected: bool, text: Color32,
         p.rect_filled(rect, 0.0, sel.gamma_multiply(0.55));
     }
     icons::paint(p, Rect::from_center_size(pos2(rect.left() + 30.0, rect.center().y), vec2(17.0, 17.0)), icon, text);
-    p.text(pos2(rect.left() + 50.0, rect.center().y), Align2::LEFT_CENTER, label, theme::ui_font(14.0), text);
+    // Long labels (e.g. "☁ Salva su NexiCloud") shrink to fit the column whole.
+    let mut size = 14.0;
+    while size > 10.0 && p.layout_no_wrap(label.to_string(), theme::ui_font(size), text).size().x > NAV_W - 58.0 {
+        size -= 0.5;
+    }
+    p.text(pos2(rect.left() + 50.0, rect.center().y), Align2::LEFT_CENTER, label, theme::ui_font(size), text);
     resp
 }
 
@@ -794,6 +802,11 @@ fn save_as(app: &mut SheetApp, ui: &mut Ui, bs: &mut Backstage, out: &mut Outcom
     }
     ui.add_space(18.0);
     dim(ui, lang.tr("A CSV file, web page or PDF is a copy: the workbook keeps its own file."));
+    ui.add_space(22.0);
+    section(ui, lang, "NexiCloud");
+    if action_row(ui, Icon::Share, crate::nexicloud::BUTTON_LABEL, "Salva il foglio come .xlsx cifrato nel tuo NexiDrive.").clicked() {
+        crate::nexicloud::open(app);
+    }
 }
 
 fn export(app: &mut SheetApp, ui: &mut Ui, bs: &mut Backstage, out: &mut Outcome) {
