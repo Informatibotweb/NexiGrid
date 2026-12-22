@@ -20,7 +20,7 @@ jobs:
             label: macOS-arm64
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - name: Linux deps
         if: runner.os == 'Linux'
@@ -70,7 +70,7 @@ jobs:
           EOF
           dpkg-deb --build --root-owner-group "$ROOT" "NexiGrid_${VER}_amd64.deb"
           dpkg-deb --info "NexiGrid_${VER}_amd64.deb"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: NexiGrid-${{ matrix.label }}
           path: |
@@ -81,7 +81,7 @@ jobs:
   web:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-unknown-unknown
@@ -92,7 +92,7 @@ jobs:
       - run: trunk build --release
         working-directory: apps/gridcraft-web
       - run: cd dist/web && zip -r ../../NexiGrid-Web.zip .
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: NexiGrid-Web
           path: NexiGrid-Web.zip
@@ -102,7 +102,7 @@ jobs:
     needs: [build, web]
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: artifacts
           merge-multiple: true
