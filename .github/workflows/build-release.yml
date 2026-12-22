@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
+          - os: ubuntu-24.04
             label: Linux-x64
           - os: windows-latest
             label: Windows-x64
@@ -60,7 +60,7 @@ jobs:
           Priority: optional
           Architecture: amd64
           Maintainer: Nexiquar
-          Depends: libc6 (>= 2.35), libgcc-s1, libxkbcommon0, libvulkan1 | libegl1
+          Depends: libc6 (>= 2.39), libgcc-s1, libxkbcommon0, libvulkan1 | libegl1
           Recommends: libwayland-client0, libx11-6, libx11-xcb1, libxkbcommon-x11-0, libxcursor1, libxi6, libxrandr2, mesa-vulkan-drivers, xdg-desktop-portal
           Homepage: https://github.com/Informatibotweb/NexiGrid
           Description: NexiGrid by Nexiquar - native spreadsheet
@@ -79,7 +79,7 @@ jobs:
             NexiGrid_*.deb
           if-no-files-found: error
   web:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -100,7 +100,7 @@ jobs:
   release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: [build, web]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/download-artifact@v4
         with:

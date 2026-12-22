@@ -654,7 +654,7 @@ fn main() -> eframe::Result<()> {
     app.after_engine(); // Show warnings from the sample.
     // Nightly installations are updated by the Launcher.
     if !nightly {
-        app.start_update_check();
+        // Nexiquar: no update popup at startup (manual check stays in Help)
     }
     // Nightly session health: the record is written before the window exists and finished by
     // `on_exit`. A record left by an interrupted run is reported once, then cleared on the next

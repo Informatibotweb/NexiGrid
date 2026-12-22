@@ -23,7 +23,7 @@ pub(super) fn about(ui: &mut egui::Ui, d: &mut Dialog) {
             ui.add_space(4.0);
             ui.label("A clean-room, open-source, Rust-native spreadsheet. Part of Nexiquar.");
             ui.hyperlink_to("nexiquar.netlify.app", "https://nexiquar.netlify.app/");
-            ui.hyperlink_to("Join the Nexiquar Discord", "https://nexiquar.netlify.app/");
+            ui.hyperlink_to("Nexiquar", "https://nexiquar.netlify.app/");
         }
     }
 }

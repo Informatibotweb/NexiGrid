@@ -185,7 +185,7 @@ fn tree() -> Vec<(&'static str, Vec<Entry>)> {
                 ("Agent Control (MCP)…", "dialog:agents", None),
                 ("Contributors…", "dialog:about:Contributors", None),
                 ("Nexiquar", "url:https://nexiquar.netlify.app/", None),
-                ("Join the Nexiquar Discord…", "url:https://nexiquar.netlify.app/", None),
+                ("Nexiquar…", "url:https://nexiquar.netlify.app/", None),
             ],
         ),
     ]
